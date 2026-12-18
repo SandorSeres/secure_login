@@ -23,6 +23,27 @@ The registry, not the layout, is the description the gateway and the API both
 read: a row's `public_url` decides which site an application belongs to and
 whether its mount prefix is empty or `/apps/<app-id>`.
 
+## Current CAG registration
+
+The CAG instance is registered as `cag` and is assigned to the `sseres` user:
+
+| Field | Value |
+| --- | --- |
+| Public URL | `https://cag.code.hu` |
+| Upstream | `http://cag-cag-api-1:8080` |
+| Docker network | `cag_default` |
+
+CAG uses root-absolute `/knowledge` and `/ask/stream` URLs, so it must use its
+own hostname rather than `research.code.hu/apps/cag`. The generated Caddy site
+is `app-cag.code.hu.caddy`, and Caddy joins `cag_default` through
+`compose.app-gateway.yaml`.
+
+After signing in to Secure Login, open
+`https://ai.code.hu/applications/cag/launch`. Without an application cookie,
+`https://cag.code.hu/` correctly returns `401`. The CAG API itself is
+unauthenticated, so its direct port must not be treated as the public entry
+point.
+
 ## Admin menu
 
 The additive `application_targets` table stores only

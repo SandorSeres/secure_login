@@ -179,9 +179,10 @@ saját címére visz. Két elrendezés lehetséges:
 - `https://research.code.hu/apps/<alkalmazás>` — további alkalmazások a közös
   host alatt.
 - `https://<saját-dns-név>` — alkalmazás saját hostnéven (jelenleg Open WebUI a
-  `https://openwebui.code.hu` címen). A Caddy minden ilyen névhez külön
-  tanúsítványt szerez, ezért a DNS-rekordnak a felvétel előtt már erre a gépre
-  kell mutatnia.
+  `https://openwebui.code.hu`, Research Workspace a
+  `https://research-workspace.code.hu`, CAG pedig a `https://cag.code.hu`
+  címen). A Caddy minden ilyen névhez külön tanúsítványt szerez, ezért a
+  DNS-rekordnak a felvétel előtt már erre a gépre kell mutatnia.
 
 A jogosultságot minden kérésnél a Secure Login ellenőrzi (N:M tábla), nem a
 böngészőre van bízva. Részletek: `docs/APP_GATEWAY.md`, adminisztráció:
@@ -204,6 +205,12 @@ docker compose -f docker-compose.yaml -f compose.app-gateway.yaml \
 
 Új Evidence Research kutatás indítása és Secure Login alá kötése:
 `scripts/start-new-research.sh` — leírás: `docs/STARTING_RESEARCH.md`.
+
+A CAG jelenlegi regisztrációja a `cag` azonosítóval szerepel, belső célja
+`http://cag-cag-api-1:8080`, Docker-hálózata `cag_default`, és az `sseres`
+felhasználóhoz van hozzárendelve. A CAG gyökér absolute API-útvonalai miatt
+saját hostnéven (`https://cag.code.hu`) érhető el; részletek:
+`docs/APP_GATEWAY.md`.
 
 ---
 
